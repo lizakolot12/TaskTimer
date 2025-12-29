@@ -1,4 +1,4 @@
-package ua.mits.goaltrack.ui.ui.tasklist
+package ua.mits.goaltrack.ui.tasklist
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -6,14 +6,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import ua.mits.goaltrack.core.BaseViewModel
-import ua.mits.goaltrack.data.TaskRepository
-import ua.mits.goaltrack.data.TaskRepositoryProvider
-import ua.mits.goaltrack.model.TimeUnit
+import ua.mits.goaltrack.domain.usecase.GetTasksUseCase
+import ua.mits.goaltrack.domain.usecase.UpdateTaskUseCase
 import kotlin.time.DurationUnit
 import kotlin.time.toDuration
 
 class TaskListViewModel(
-    private val repository: TaskRepository = TaskRepositoryProvider.repository
+    private val getTasksUseCase: GetTasksUseCase,
+    private val updateTaskUseCase: UpdateTaskUseCase
 ) : BaseViewModel() {
 
     private val _uiState = MutableStateFlow(TaskListUiState(isLoading = true))
@@ -21,7 +21,7 @@ class TaskListViewModel(
 
     init {
         viewModelScope.launch {
-            repository.getTasksFlow().collectLatest { tasks ->
+            getTasksUseCase().collectLatest { tasks ->
                 _uiState.value = TaskListUiState(
                     tasks = tasks,
                     isLoading = false
@@ -40,7 +40,7 @@ class TaskListViewModel(
             startedAtMillis = currentTimeMillis
         )
         viewModelScope.launch {
-            repository.updateTask(updated)
+            updateTaskUseCase(updated)
         }
     }
 
@@ -58,7 +58,7 @@ class TaskListViewModel(
             trackedMinutes = task.trackedMinutes + minutesToAdd
         )
         viewModelScope.launch {
-            repository.updateTask(updated)
+            updateTaskUseCase(updated)
         }
     }
 

@@ -60,6 +60,10 @@ kotlin {
 
             implementation(libs.datetime)
             implementation(libs.bundles.voyager)
+
+            // Koin
+            implementation(libs.koin.core)
+            implementation(libs.koin.compose)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

@@ -5,7 +5,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import ua.mits.goaltrack.model.Task
+import ua.mits.goaltrack.domain.model.Task
+import ua.mits.goaltrack.domain.repository.TaskRepository
 
 class InMemoryTaskRepository : TaskRepository {
 

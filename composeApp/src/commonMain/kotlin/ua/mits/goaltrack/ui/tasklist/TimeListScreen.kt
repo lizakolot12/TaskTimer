@@ -11,10 +11,10 @@ import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import kotlinx.coroutines.delay
-import ua.mits.goaltrack.model.Task
-import ua.mits.goaltrack.model.TimeUnit
+import org.koin.compose.koinInject
+import ua.mits.goaltrack.domain.model.Task
+import ua.mits.goaltrack.domain.model.TimeUnit
 import ua.mits.goaltrack.ui.taskcreate.TaskCreateScreen
-import ua.mits.goaltrack.ui.ui.tasklist.TaskListViewModel
 import kotlin.time.Clock
 import kotlin.time.DurationUnit
 import kotlin.time.ExperimentalTime
@@ -26,7 +26,7 @@ class TaskListScreen : Screen {
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.current
-        val viewModel = remember { TaskListViewModel() }
+        val viewModel: TaskListViewModel = koinInject()
         val uiState by viewModel.uiState.collectAsState()
 
         Scaffold(

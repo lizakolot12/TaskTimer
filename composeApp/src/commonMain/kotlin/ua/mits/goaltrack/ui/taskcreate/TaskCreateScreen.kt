@@ -1,6 +1,6 @@
 package ua.mits.goaltrack.ui.taskcreate
 
-import ua.mits.goaltrack.model.TimeUnit
+import ua.mits.goaltrack.domain.model.TimeUnit
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -10,14 +10,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
-import ua.mits.goaltrack.ui.ui.taskcreate.TaskCreateUiState
+import org.koin.compose.koinInject
+import ua.mits.goaltrack.ui.taskcreate.TaskCreateUiState
 
 class TaskCreateScreen : Screen {
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.current
-        val viewModel = remember { TaskCreateViewModel() }
+        val viewModel: TaskCreateViewModel = koinInject()
         val uiState by viewModel.uiState.collectAsState()
 
         // якщо успішно збережено — повертаємось на список

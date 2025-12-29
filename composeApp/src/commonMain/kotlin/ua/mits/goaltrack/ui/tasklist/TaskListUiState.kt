@@ -1,6 +1,6 @@
-package ua.mits.goaltrack.ui.ui.tasklist
+package ua.mits.goaltrack.ui.tasklist
 
-import ua.mits.goaltrack.model.Task
+import ua.mits.goaltrack.domain.model.Task
 
 data class TaskListUiState(
     val tasks: List<Task> = emptyList(),

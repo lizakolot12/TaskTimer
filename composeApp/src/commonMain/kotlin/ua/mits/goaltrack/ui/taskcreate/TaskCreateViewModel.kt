@@ -6,15 +6,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import ua.mits.goaltrack.core.BaseViewModel
-import ua.mits.goaltrack.data.TaskRepository
-import ua.mits.goaltrack.data.TaskRepositoryProvider
-import ua.mits.goaltrack.model.Task
-import ua.mits.goaltrack.model.TimeUnit
-import ua.mits.goaltrack.ui.ui.taskcreate.TaskCreateUiState
+import ua.mits.goaltrack.domain.model.Task
+import ua.mits.goaltrack.domain.model.TimeUnit
+import ua.mits.goaltrack.domain.usecase.AddTaskUseCase
 import kotlin.random.Random
 
 class TaskCreateViewModel(
-    private val repository: TaskRepository = TaskRepositoryProvider.repository
+    private val addTaskUseCase: AddTaskUseCase
 ) : BaseViewModel() {
 
     private val _uiState = MutableStateFlow(TaskCreateUiState())
@@ -64,7 +62,7 @@ class TaskCreateViewModel(
                 endDate = state.endDate
             )
 
-            repository.addTask(task)
+            addTaskUseCase(task)
 
             _uiState.value = _uiState.value.copy(
                 isSaving = false,

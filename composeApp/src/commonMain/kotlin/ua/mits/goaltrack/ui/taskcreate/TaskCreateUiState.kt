@@ -1,7 +1,7 @@
-package ua.mits.goaltrack.ui.ui.taskcreate
+package ua.mits.goaltrack.ui.taskcreate
 
 import kotlinx.datetime.LocalDate
-import ua.mits.goaltrack.model.TimeUnit
+import ua.mits.goaltrack.domain.model.TimeUnit
 
 data class TaskCreateUiState(
     val name: String = "",
